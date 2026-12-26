@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AncorOS 7 x64 — Descarga Oficial v1</title>
+  <meta name="description" content="AncorOS 7 x64: compilación limpia y optimizada basada en OptiOS 7 x64 V1.6 (Windows 7 SP1 x64 es-ES) por Ancor Montalvo Pena." />
+  <meta property="og:title" content="AncorOS 7 x64 — Release v1" />
+  <meta property="og:description" content="Basado en OptiOS 7 x64 V1.6 de OptiJuegos. Rebrandeado, sin popups en el instalador, con ajustes seguros y utilidades propias." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --bg-2: #0a101b;
+      --surface: #0e1624;
+      --surface-2: #131e30;
+      --surface-3: #18253b;
+      --border: #1e2d45;
+      --border-hi: #2e4568;
+      --text: #f1f5f9;
+      --muted: #93a4bc;
+      --dim: #64748b;
+      --blue: #3b82f6;
+      --blue-deep: #2563eb;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.24), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 85% 18%, rgba(34, 211, 238, 0.12), transparent 60%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 8, 15, 0.8);
+      border-bottom: 1px solid rgba(30, 45, 69, 0.85);
+    }
+
+    .nav {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand span.ver {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a { transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #dbeafe !important;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover { background: rgba(59, 130, 246, 0.26); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #7dd3fc;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 5.8vw, 62px);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      font-weight: 900;
+    }
+
+    h1 .grad {
+      background: linear-gradient(95deg, #60a5fa 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .lead a {
+      color: #7dd3fc;
+      border-bottom: 1px dotted rgba(125, 211, 252, 0.5);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 650;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: #fff;
+      box-shadow: 0 10px 28px -8px rgba(37, 99, 235, 0.65);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+      box-shadow: 0 12px 32px -6px rgba(37, 99, 235, 0.78);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: var(--border-hi);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .hero-meta span strong { color: var(--muted); }
+
+    /* Mockup Window */
+    .os-preview {
+      border-radius: 14px;
+      border: 1px solid var(--border-hi);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.25), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(6, 182, 212, 0.18), transparent 55%),
+        #070d18;
+      padding: 18px;
+      box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    }
+
+    .win-box {
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(13, 21, 34, 0.92);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.26), rgba(15, 23, 42, 0.9));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 12px;
+      color: #dbeafe;
+      font-weight: 600;
+    }
+
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: #334155; }
+    .win-dots i:last-child { background: #ef4444; }
+
+    .win-body {
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .kv { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed rgba(51, 65, 85, 0.65); padding: 4px 0; }
+    .kv:last-child { border-bottom: none; }
+    .kv span { color: #7e93ae; }
+    .kv strong { color: #e2e8f0; text-align: right; }
+    .kv .ok { color: #4ade80; }
+
+    .desktop-icons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .d-icon {
+      border: 1px solid rgba(30, 45, 69, 0.9);
+      background: rgba(15, 23, 38, 0.72);
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .d-glyph {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 6px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .taskbar {
+      margin-top: 12px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(10, 16, 28, 0.95);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: #7dd3fc;
+    }
+
+    /* Spec Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .spec-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .spec-cell:last-child { border-right: none; }
+    .spec-label { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin-bottom: 3px; }
+    .spec-value { font-size: 14.5px; font-weight: 700; color: var(--text); }
+
+    /* Sections */
+    section { padding: 54px 0; border-top: 1px solid rgba(30, 45, 69, 0.65); }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .sec-title {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 31px);
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .sec-sub { margin: 0; color: var(--muted); font-size: 15px; max-width: 600px; }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface-3);
+      color: #fff;
+      box-shadow: 0 0 0 1px var(--border-hi) inset;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+
+    .card-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      color: #60a5fa;
+      display: grid;
+      place-items: center;
+      margin-bottom: 13px;
+    }
+
+    .card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; }
+    .card p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+    /* Compare Table */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-2);
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    td.hi { color: #dbeafe; font-weight: 600; }
+    .tag-ok { color: #4ade80; font-weight: 600; }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #60a5fa;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .step h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+    .step p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #080d16;
+      border: 1px solid #223249;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #bfdbfe;
+    }
+
+    /* Two-column split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Credits box */
+    .credit-card {
+      border-radius: var(--radius);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: linear-gradient(135deg, rgba(14, 22, 36, 0.96), rgba(8, 28, 44, 0.72));
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .credit-card h3 { margin: 0 0 6px; font-size: 18px; color: #f0f9ff; }
+    .credit-card p { margin: 0; color: #b6c8dc; font-size: 14px; max-width: 640px; }
+
+    /* Changelog */
+    .log-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 18px 22px;
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .log-head strong { font-family: var(--mono); color: #7dd3fc; font-size: 14px; }
+    .log-head span { font-size: 12px; color: var(--dim); font-family: var(--mono); }
+
+    .log-list ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.8px; }
+    .log-list li { margin-bottom: 6px; }
+
+    /* FAQ */
+    .faq { display: grid; gap: 10px; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    details[open] { border-color: var(--border-hi); }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 650;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: var(--mono); color: #60a5fa; font-size: 17px; }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 0;
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 13.8px;
+    }
+
+    /* Notice */
+    .notice {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      background: rgba(245, 158, 11, 0.06);
+      font-size: 13.2px;
+      color: #e6dac2;
+    }
+
+    .notice strong { color: #fbbf24; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
+
+    /* Reveal */
+    .reveal { opacity: 1; transform: none; transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.hidden { opacity: 0; transform: translateY(14px); }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-cell { border-bottom: 1px solid var(--border); }
+      .split-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 38px; }
+      .grid-3, .steps { grid-template-columns: 1fr; }
+      .desktop-icons { grid-template-columns: repeat(2, 1fr); }
+      .cta-group .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-logo">A</span>
+        <span>AncorOS 7</span>
+        <span class="ver">v1 x64</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#explorar">Características</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#instalar">Instalación</a>
+        <a href="#creditos">Créditos</a>
+        <a class="nav-cta" href="https://github.com/anmp28/AncorOS7/releases/download/v1/AncorOS_7_x64.iso">Descargar ISO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="container">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Build estable &middot; Windows 7 SP1 x64 &middot; Español</div>
+            <h1>AncorOS <span class="grad">7 x64</span></h1>
+            <p class="lead">
+              Windows 7 ligero, limpio y directo al grano para PCs modestos y máquinas virtuales.
+              Construido sobre la base <a href="https://optijuegos.net" target="_blank" rel="noopener">OptiOS 7 x64 V1.6 de OptiJuegos</a>,
+              con instalador sin popups, automatización segura en <code>es-ES</code> y herramientas propias.
+            </p>
+
+            <div class="cta-group">
+              <a class="btn btn-primary" href="https://github.com/anmp28/AncorOS7/releases/download/v1/AncorOS_7_x64.iso">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Descargar AncorOS_7_x64.iso
+              </a>
+              <button class="btn btn-ghost" type="button" id="copyUrlBtn">Copiar enlace</button>
+              <a class="btn btn-ghost" href="https://github.com/anmp28/AncorOS7/releases" target="_blank" rel="noopener">GitHub Releases</a>
+            </div>
+
+            <div class="hero-meta">
+              <span><strong>Tamaño:</strong> 1,99 GB</span>
+              <span><strong>Idioma:</strong> es-ES</span>
+              <span><strong>Arranque:</strong> BIOS / UEFI</span>
+              <span><strong>Base:</strong> OptiJuegos</span>
+            </div>
+          </div>
+
+          <!-- MOCKUP VISUAL PURO CSS -->
+          <div class="os-preview" aria-label="Vista previa conceptual de AncorOS 7 x64">
+            <div class="win-box">
+              <div class="win-bar">
+                <span>Propiedades del sistema &mdash; AncorOS 7 x64</span>
+                <span class="win-dots"><i></i><i></i><i></i></span>
+              </div>
+              <div class="win-body">
+                <div class="kv"><span>Sistema</span><strong>AncorOS 7 x64 (SP1)</strong></div>
+                <div class="kv"><span>Autor</span><strong>Ancor Montalvo Pena</strong></div>
+                <div class="kv"><span>Base original</span><strong>OptiOS 7 V1.6 (OptiJuegos)</strong></div>
+                <div class="kv"><span>Energía</span><strong class="ok">Alto rendimiento</strong></div>
+                <div class="kv"><span>Audio / Red / USB</span><strong class="ok">Intactos</strong></div>
+                <div class="kv"><span>Web</span><strong>4nc0r.vercel.app</strong></div>
+              </div>
+            </div>
+
+            <div class="desktop-icons">
+              <div class="d-icon"><div class="d-glyph">&gt;_</div>Toolkit</div>
+              <div class="d-icon"><div class="d-glyph">PC</div>Info PC</div>
+              <div class="d-icon"><div class="d-glyph">?</div>Guía</div>
+              <div class="d-icon"><div class="d-glyph">[]</div>Post-Inst</div>
+            </div>
+
+            <div class="taskbar">
+              <span>ANCOROS-PC</span>
+              <span>es-ES &middot; v1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPEC STRIP -->
+      <div class="spec-strip reveal">
+        <div class="spec-cell">
+          <div class="spec-label">Archivo</div>
+          <div class="spec-value">AncorOS_7_x64.iso</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Peso</div>
+          <div class="spec-value">1,99 GB</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Arquitectura</div>
+          <div class="spec-value">64 bits (amd64)</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Teclado / Idioma</div>
+          <div class="spec-value">Español (es-ES)</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Formateo auto</div>
+          <div class="spec-value">Desactivado</div>
+        </div>
+      </div>
+
+      <!-- TABS EXPLORADOR -->
+      <section id="explorar" class="reveal">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Todo lo que trae AncorOS 7 x64</h2>
+            <p class="sec-sub">Explora por categoría qué se limpió, qué herramientas se añadieron y qué se conservó intacto.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="mejoras">Mejoras clave</button>
+          <button class="tab-btn" type="button" data-tab="toolkit">Herramientas propias</button>
+          <button class="tab-btn" type="button" data-tab="postinstall">Post-Install</button>
+          <button class="tab-btn" type="button" data-tab="tweaks">Optimizaciones</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-mejoras">
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12" /></svg>
+              </div>
+              <h3>Sin popups al arrancar</h3>
+              <p>Se retiraron <code>app.exe</code> y <code>app.exe2</code> de <code>boot.wim</code> para que entre directo al instalador de <strong>AncorOS 7 x64</strong>.</p>
+            </article>
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              </div>
+              <h3>Instalación segura</h3>
+              <p><code>autounattend.xml</code> preconfigura <code>es-ES</code> y <code>ANCOROS-PC</code>, pero nunca formatea ni borra discos por su cuenta.</p>
+            </article>
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+              </div>
+              <h3>Orden y limpieza</h3>
+              <p>Fuera archivos sueltos <code>!!LEEME!!.txt</code> y <code>!!ASI NO SE INSTALA!!.txt</code>; sustituido por <code>LEEME_ANCOROS.txt</code> claro y directo.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-toolkit">
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-ico"><code>&gt;_</code></div>
+              <h3>AncorOS Toolkit</h3>
+              <p>En <code>C:\AncorOS\ancoros_toolkit.bat</code>: limpia temporales, vacía caché DNS, reconstruye iconos, revisa servicios clave y ejecuta <code>sfc /scannow</code> bajo confirmación.</p>
+            </article>
+            <article class="card">
+              <div class="card-ico"><code>PC</code></div>
+              <h3>Info de mi PC</h3>
+              <p><code>info_pc.bat</code> muestra al instante CPU, RAM, tarjeta gráfica, discos, red e IP, con opción de guardar el informe en el Escritorio.</p>
+            </article>
+            <article class="card">
+              <div class="card-ico"><code>?</code></div>
+              <h3>Guía AncorOS offline</h3>
+              <p><code>Guia_AncorOS.html</code> con primeros pasos, atajos rápidos (<code>devmgmt.msc</code>, <code>services.msc</code>, etc.) y enlaces oficiales sin depender de internet.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-postinstall">
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+              </div>
+              <h3>Drivers y Hardware</h3>
+              <p>Conserva las carpetas de utilidades para red, gráfica y monitorización (<code>CPU-Z</code>, <code>GPU-Z</code>, <code>HWMonitor</code>, etc.).</p>
+            </article>
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /></svg>
+              </div>
+              <h3>Navegadores y Dependencias</h3>
+              <p>Incluye lanzadores para navegadores compatibles con Win7 (incluido <strong>OptiChromium 119</strong>) y dependencias <code>C++ / DirectX</code>.</p>
+            </article>
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+              </div>
+              <h3>Extras que se mantienen</h3>
+              <p>Mantiene <strong>Limpiar Memoria.exe</strong>, <code>7z.exe</code>, <code>wget.exe</code>, XNA, OpenAL, .NET y accesos a juegos ligeros y utilidades.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-tweaks">
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+              </div>
+              <h3>Energía y respuesta</h3>
+              <p>Plan <strong>Alto rendimiento</strong> activo desde el inicio, <code>Win32PrioritySeparation</code> optimizado y menús más rápidos (<code>MenuShowDelay=20</code>).</p>
+            </article>
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /></svg>
+              </div>
+              <h3>Latencia y juegos</h3>
+              <p><code>NetworkThrottlingIndex</code> desactivado y prioridad alta en <code>MMCSS/Games</code> sin ahogar los hilos de audio ni la estabilidad.</p>
+            </article>
+            <article class="card">
+              <div class="card-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+              </div>
+              <h3>Menos ruido en segundo plano</h3>
+              <p>Desactiva CEIP/telemetría, <code>WerSvc</code>, <code>DPS</code>, <code>WdiServiceHost</code>, <code>WdiSystemHost</code>, <code>RemoteRegistry</code> y <code>TrkWks</code>. Audio, red, USB y Aero intactos.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARATIVA -->
+      <section id="comparativa" class="reveal">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">OptiOS 7 V1.6 vs AncorOS 7 x64</h2>
+            <p class="sec-sub">Ambas comparten la excelente base ligera de OptiJuegos; estas son las diferencias prácticas añadidas en AncorOS.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th>OptiOS 7 x64 V1.6 (base)</th>
+                <th>AncorOS 7 x64 v1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Popup en el instalador</td>
+                <td>Mostraba cartel <code>Welcome</code> (<code>app.exe</code>)</td>
+                <td class="hi"><span class="tag-ok">&#10003;</span> Arranca directo al instalador</td>
+              </tr>
+              <tr>
+                <td>Nombre en Setup y Sistema</td>
+                <td><code>OptiOS 7 x64 V1.6</code></td>
+                <td class="hi"><code>AncorOS 7 x64</code> (marca y metadatos propios)</td>
+              </tr>
+              <tr>
+                <td>Respuesta automática</td>
+                <td>Manual</td>
+                <td class="hi"><span class="tag-ok">&#10003;</span> <code>autounattend.xml</code> en <code>es-ES</code> sin formateo auto</td>
+              </tr>
+              <tr>
+                <td>Ajustes post-instalación</td>
+                <td>Scripts/reg separados</td>
+                <td class="hi"><span class="tag-ok">&#10003;</span> <code>SetupComplete.cmd</code> + perfil <code>Default</code> automáticos</td>
+              </tr>
+              <tr>
+                <td>Herramientas de soporte</td>
+                <td>Carpeta <code>Post-Install</code></td>
+                <td class="hi"><span class="tag-ok">&#10003;</span> <code>Post-Install</code> + <code>AncorOS Toolkit</code> + <code>Info PC</code> + Guía offline</td>
+              </tr>
+              <tr>
+                <td>Limpieza de raíz ISO</td>
+                <td>Archivos <code>!!LEEME!!</code> / avisos</td>
+                <td class="hi"><span class="tag-ok">&#10003;</span> Solo <code>LEEME_ANCOROS.txt</code> limpio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INSTALACION Y CHANGELOG -->
+      <section id="instalar" class="reveal">
+        <div class="split-2">
+          <div>
+            <h2 class="sec-title" style="margin-bottom:6px;">Cómo instalar</h2>
+            <p class="sec-sub" style="margin-bottom:20px;">Guarda tus archivos importantes antes de instalar.</p>
+
+            <div class="steps" style="grid-template-columns:1fr;">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h3>Descarga la ISO</h3>
+                  <p>Baja <code>AncorOS_7_x64.iso</code> (1,99 GB) desde el botón principal de GitHub Releases.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h3>Grábala con Rufus</h3>
+                  <p>Usa <a href="https://rufus.ie" target="_blank" rel="noopener" style="color:#7dd3fc;">Rufus</a> en modo <code>MBR + BIOS/UEFI-CSM</code> para equipos clásicos.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h3>Arranca desde USB (o VM)</h3>
+                  <p>Pulsa <code>F12</code>, <code>F11</code>, <code>F8</code> o <code>Esc</code> al encender. En VirtualBox marca <strong>Omitir instalación desatendida</strong> y pon <code>Óptica</code> primero.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <h3>Drivers y primeros ajustes</h3>
+                  <p>Usa <strong>Info de mi PC</strong> para ver tu hardware, instala drivers oficiales y revisa servicios con <strong>AncorOS Toolkit</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="sec-title" style="margin-bottom:6px;">Changelog y requisitos</h2>
+            <p class="sec-sub" style="margin-bottom:20px;">Primera versión pública estable.</p>
+
+            <div class="log-list" style="margin-bottom:16px;">
+              <div class="log-head">
+                <strong>v1.0 &mdash; Inicial</strong>
+                <span>AncorOS_7_x64.iso</span>
+              </div>
+              <ul>
+                <li>Base <code>OptiOS 7 x64 V1.6</code> rebrandeada por completo a <strong>AncorOS 7 x64</strong>.</li>
+                <li>Eliminado popup previo <code>app.exe</code> / <code>app.exe2</code> de <code>boot.wim</code>.</li>
+                <li>Añadidos <code>autounattend.xml</code> (<code>es-ES</code>), <code>SetupComplete.cmd</code> y <code>ancoros_tweaks.reg</code>.</li>
+                <li>Integrados <code>AncorOS Toolkit</code>, <code>Info de mi PC</code>, <code>Guia_AncorOS.html</code> y <code>LEEME_ANCOROS.txt</code>.</li>
+                <li>Conservados <code>Post-Install</code>, <code>Limpiar Memoria.exe</code> y <code>OptiChromium 119</code>.</li>
+              </ul>
+            </div>
+
+            <div class="table-wrap">
+              <table style="min-width:0;">
+                <thead>
+                  <tr><th>Hardware</th><th>Mínimo</th><th>Recomendado</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>CPU</td><td>1 GHz x64</td><td>Doble núcleo+</td></tr>
+                  <tr><td>RAM</td><td>2 GB</td><td>4 GB+</td></tr>
+                  <tr><td>Disco</td><td>20 GB</td><td>40 GB SSD</td></tr>
+                  <tr><td>USB</td><td>4 GB</td><td>8 GB USB 3.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREDITOS Y MENCION A OPTIJUEGOS -->
+      <section id="creditos" class="reveal">
+        <div class="credit-card">
+          <div>
+            <h3>Créditos y base original &mdash; Mención especial a OptiJuegos</h3>
+            <p>
+              <strong>AncorOS 7 x64</strong> toma como punto de partida el gran trabajo de <strong>OptiJuegos</strong> en
+              <strong>OptiOS 7 x64 V1.6</strong>, incluyendo su base ligera de Windows 7 SP1 x64 y la organización original de
+              <code>Post-Install</code>. Sobre esa base se realizó el rebranding a AncorOS, la limpieza del instalador,
+              la automatización segura en <code>es-ES</code> y las utilidades propias de <strong>Ancor Montalvo Pena</strong>.
+            </p>
+          </div>
+          <a class="btn btn-ghost" href="https://optijuegos.net" target="_blank" rel="noopener">
+            Visitar OptiJuegos
+          </a>
+        </div>
+
+        <div class="notice">
+          <strong>Aviso legal y de seguridad:</strong> AncorOS es un proyecto personal sin afiliación con Microsoft. Windows 7 es un sistema sin soporte oficial; úsalo con tu propia licencia válida, haz copia de seguridad antes de instalar y pruébalo primero en VirtualBox o VMware.
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="reveal">
+        <h2 class="sec-title" style="margin-bottom:20px;">Preguntas frecuentes</h2>
+        <div class="faq">
+          <details>
+            <summary>¿La ISO borra o formatea mis discos sola?</summary>
+            <p>No. El archivo <code>autounattend.xml</code> no incluye configuración de particiones destructiva; tú eliges manualmente dónde instalar.</p>
+          </details>
+          <details>
+            <summary>¿Por qué me da error de <code>autounattend.xml</code> en VirtualBox?</summary>
+            <p>Al crear la máquina virtual debes marcar la casilla <strong>Omitir instalación desatendida</strong> (*Skip Unattended Installation*), porque la ISO ya incluye su propio archivo de respuesta.</p>
+          </details>
+          <details>
+            <summary>¿Puedo ver los ajustes y herramientas sin instalar nada extra?</summary>
+            <p>Sí. En el Escritorio tienes <code>AncorOS Toolkit</code>, <code>Info de mi PC</code> y <code>Guia_AncorOS.html</code> (100% offline).</p>
+          </details>
+          <details>
+            <summary>¿Qué relación tiene con OptiOS / OptiJuegos?</summary>
+            <p>Está basado en <strong>OptiOS 7 x64 V1.6</strong> de <strong>OptiJuegos</strong> (créditos en la sección superior), modificado y personalizado con herramientas propias, limpieza del instalador y marca <strong>AncorOS</strong>.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>&copy; 2026 <strong>AncorOS 7 x64</strong> &middot; Ancor Montalvo Pena &middot; Basado en OptiOS 7 V1.6 de OptiJuegos</div>
+      <div class="foot-links">
+        <a href="https://github.com/anmp28/AncorOS7" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/anmp28/AncorOS7/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://4nc0r.vercel.app" target="_blank" rel="noopener">4nc0r.vercel.app</a>
+        <a href="https://optijuegos.net" target="_blank" rel="noopener">optijuegos.net</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Tabs
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          panels.forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var el = document.getElementById('tab-' + target);
+          if (el) el.classList.add('active');
+        });
+      });
+
+      // Copiar enlace directo
+      var url = 'https://github.com/anmp28/AncorOS7/releases/download/v1/AncorOS_7_x64.iso';
+      var copyBtn = document.getElementById('copyUrlBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var done = function () {
+            copyBtn.textContent = 'Enlace copiado';
+            setTimeout(function () { copyBtn.textContent = 'Copiar enlace'; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      }
+
+      // Aparición suave al hacer scroll
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var rev = document.querySelectorAll('.reveal');
+        rev.forEach(function (el) { el.classList.add('hidden'); });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('hidden');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        rev.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
